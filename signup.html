@@ -1,0 +1,207 @@
+<html>
+    <head>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <meta charset="UTF-8">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=id_card,mail,phone_in_talk,account_circle,password" />
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    </head>
+    <style> 
+        body, input {
+    font-family: 'Inter', sans-serif;
+}
+
+.head, .signup-parent-heading, .signup-parent ,.submit-label {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.credits {
+    font-family: 'JetBrains Mono', monospace;
+}
+    * {
+        padding:0;
+        margin: 0;
+    }
+        body {
+            background: 
+  radial-gradient(circle at 18% 22%, rgba(19, 80, 122, 0.75) 0%, transparent 50%),
+  radial-gradient(circle at 25% 88%, rgba(98, 27, 147, 0.85) 0%, transparent 55%),
+  radial-gradient(circle at 78% 45%, rgba(74, 21, 120, 0.70) 0%, transparent 50%),
+  linear-gradient(135deg, #080d2c 0%, #111642 100%);
+  
+        }
+        .main-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            align-items: center;
+            justify-content: space-between;
+            gap:150px;
+        }
+        .head {
+            display: flex;
+            color:white;
+            width: 290px;
+            align-items: center;
+            padding-left:30px;
+        }
+        .signup-parent {
+            display: block;
+                background: rgba(255, 255, 255, 0.06);
+                margin-right: 20px;
+                backdrop-filter: blur(8px);
+                color:white;
+                box-shadow:0 24px 48px rgba(4, 6, 24, 0.55),inset 0 1px 1px rgba(255, 255, 255, 0.22);
+                border:2px solid rgba(255,255,255,0.14);
+                border-radius:20px;
+                width:auto;
+                text-align: center;
+                padding-bottom:20px;
+        }
+        .input {
+            display:flex;
+            margin-bottom: 20px;
+            background-color: black;
+                height:2vh;
+                width:auto;
+                border-radius: 10px;
+                background: 
+                    linear-gradient(#1e254b, #1e254b) padding-box,
+                        linear-gradient(90deg, #19d4e6 0%, #6c5ce7 50%, #a855f7 100%) border-box;
+                          outline: none;
+                          color:#ffffff;
+                          border:1.5px solid transparent;
+                          margin-right:10px;
+                          margin-left:10px;
+        }
+        .signup-parent-heading {
+            color:white;
+            margin-top: 20px;
+            font-size: small;
+            margin-bottom: 20px;
+            width: 100%;
+            text-align: center;
+        }
+        .submit-label {
+        background: linear-gradient(90deg, #19d4e6 0%, #6c5ce7 50%, #a855f7 100%);
+      color: #060b26;
+      position: relative;
+      box-shadow: 0 8px 10px rgba(0, 210, 255, 0.4);
+      width: 100%;
+      height: 50px;
+      border-radius: 20px;
+      margin-top: 5px;
+}   
+.submit-label:hover {
+        transform: translateY(-2px);
+              box-shadow: 0 12px 15px rgba(25, 212, 230, 0.55);
+              
+}
+.submit-label::after {
+      content: "";
+        position: absolute;
+          inset: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 10%, transparent 10.01%);
+              transform: translateY(2px);
+                opacity: 0;
+                  transition: transform 0.55s ease-out, opacity 0.55s ease-out;
+                  
+}
+   .credits {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+    background: linear-gradient(90deg, #fde047 0%, #fb923c 50%, #f43f5e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px rgba(251, 146, 60, 0.45)); 
+    width:100vw;
+    text-align:center;
+            
+            }
+            .toast {
+                display:flex;
+                flex-wrap:wrap;
+                flex-direction:row;
+            }
+            .cf-turnstile {
+                display:flex;
+                width:100vw;
+                justify-content:center;
+                color:transparent;
+            }
+            @media (max-width:768px) {
+                .main-container {
+                    flex-wrap:wrap;
+                }
+                .signup-parent {
+                    margin-bottom:10px;
+                    width:75vw;
+                    display:block;
+                    margin-left:50px;
+                    margin-top:20px;
+                }
+                .input {
+                    height:30px;
+                    width:90vw;
+                }
+                .material-symbols-outlined{
+                    display:flex;
+                    height:30px;
+                    align-items:center;
+                }
+                .toast {
+                    display:flex;
+                    flex-wrap:nowrap;
+                    padding:0px;
+                }
+                .credits {
+                    position:relative;
+                    display:flex;
+                    bottom:-2px;
+                }
+                .head {
+                    width:100vw;
+                    justify-content:center;
+                    margin:0;
+                    padding:0;
+                }
+            }
+    </style>
+
+    <body>
+        <div class="main-container">
+       <h1 class="head">Lets start your journey!</h1>
+       <form action="/result" method="POST">
+        <div class="signup-parent"> 
+            <h1 class="signup-parent-heading">Enter the details Below! lets get into it! </h1>
+          <div class="toast"> <span class="material-symbols-outlined">
+id_card </span>
+<input type="name" minlength="7" name="name" class="input" required placeholder="enter your full name"> </div>
+          <div class="toast"> <span class="material-symbols-outlined">
+mail
+</span> <input type="email" required name="email" class="input" required placeholder="Enter email (this will be used if you forget the password)"> </div>
+            <div class="toast"><span class="material-symbols-outlined">
+phone_in_talk
+</span><input type="tel" required name="mobile-number" class="input" placeholder="Enter your phone number (this will be used if you forget your password)"> </div>
+           <div class="toast"><span class="material-symbols-outlined">
+account_circle
+</span> <input type="text" name="username" class="input" placeholder="enter your username(min 4 characters)" minlength="4"> </div>
+           <div class="toast"><span class="material-symbols-outlined">
+password
+</span> <input type="password" name="password" class="input" placeholder="enter your password here(minimum 8 characters)" minlength="8"> </div>
+           <div class="toast"><span class="material-symbols-outlined">
+password
+</span> <input type="password" name="confirm-password" class="input" placeholder="Confirm password" minlength="8"> </div>
+            <button type="submit" name="submit-btn" class="submit-label"> Sign Me Up</button>
+        </div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhkDeJot9tH8pYd" data-theme="dark">
+        </div>
+       
+    </form>
+    <footer class="credits"> Created By Orko, fueled by KYGO and Marshmello!😎 </p>
+    </body>
+    </html>

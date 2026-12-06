@@ -1,0 +1,9 @@
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+.env
+*.env
+server
+main
+*.exe

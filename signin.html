@@ -1,0 +1,269 @@
+<html>
+    <body>
+        <head>
+              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=login,person,password,remember_me" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"> <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+        </head>
+        <form method="POST" action="/verify">
+        <style>
+          body, input {
+    font-family: 'Inter', sans-serif;
+}
+
+.h1, h2, p, h3,a,.submit-label {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.02em;
+}
+
+.credits {
+    font-family: 'JetBrains Mono', monospace;
+}  
+            * {
+                padding:0;
+                margin:0;
+            }
+            body {
+                background: 
+  radial-gradient(circle at 18% 22%, rgba(19, 80, 122, 0.75) 0%, transparent 50%),
+  radial-gradient(circle at 25% 88%, rgba(98, 27, 147, 0.85) 0%, transparent 55%),
+  radial-gradient(circle at 78% 45%, rgba(74, 21, 120, 0.70) 0%, transparent 50%),
+  linear-gradient(135deg, #080d2c 0%, #111642 100%);
+  
+            
+            }
+        .create-label-parent {
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              height: 30px;
+              width: 100%;
+              margin-top: 20px;
+              backdrop-filter: blur(10px);
+              border-radius: 20px;
+              margin-bottom:20px;
+        }
+        .create-label-parent:hover {
+            transform: translateY(-2px);
+        }
+        .create-label {
+            text-decoration: none;
+            color: #19d4e6;
+           
+        }
+            mark {
+background: linear-gradient(0deg, rgba(34, 193, 195, 0.5) 0%, rgba(253, 187, 45, 0.5) 100%);
+            color:transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            }
+            h1 {
+                margin-left: 5vw;
+            }
+            .parent-login {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                margin-top:40vh;
+                justify-content: space-between;
+                color:white;
+            }
+            .Login-main {
+                display: block;
+                background: rgba(255, 255, 255, 0.06);
+                margin-right: 5vw;
+                backdrop-filter: blur(20px);
+                color:white;
+                box-shadow:0 24px 48px rgba(4, 6, 24, 0.55),inset 0 1px 1px rgba(255, 255, 255, 0.22);
+                border:2px solid rgba(255,255,255,0.14);
+                border-radius:10%;
+                width:auto;
+                text-align: center;
+                padding-bottom:20px ;
+            }
+            h2 {
+                font-weight: bold;
+                margin-bottom:30px;
+            }
+            p {
+                font-weight:100;
+                letter-spacing: 0.25;
+                font-size: 8px;
+                margin-bottom:20px;
+            }
+            .input {
+                font-size:10px;
+                
+                background-color: black;
+                height:2vh;
+                width:34vw;
+                border-radius: 10px;
+                background: 
+                    linear-gradient(#1e254b, #1e254b) padding-box,
+                        linear-gradient(90deg, #19d4e6 0%, #6c5ce7 50%, #a855f7 100%) border-box;
+                          outline: none;
+                          color:#ffffff;
+                          border:1.5px solid transparent;
+                          
+                          margin-top:5px;
+                          
+            }
+            }
+            input[type="checkbox"] {
+  display: block;
+  accent-color: #2563eb;
+}
+.Remember-me-box {
+    display: flex;
+    flex-direction: row;
+    text-align: left;
+    margin-top: 20px;
+    justify-content: space-between;
+    padding-right:10px;
+    
+}
+label {
+    display: inline-flex;
+    align-items: left;
+    font-size: small;
+
+}
+.forgot-pwd {
+    color:grey;
+    font-size:small;
+}
+.submit-label {
+        background: linear-gradient(90deg, #19d4e6 0%, #6c5ce7 50%, #a855f7 100%);
+      color: #060b26;
+      position: relative;
+      box-shadow: 0 8px 10px rgba(0, 210, 255, 0.4);
+      width: 100%;
+      height: 30px;
+      border-radius: 20px;
+      margin-top: 5px;
+}   
+.submit-label:hover {
+        transform: translateY(-2px);
+              box-shadow: 0 12px 15px rgba(25, 212, 230, 0.55);
+              
+}
+.submit-label::after {
+      content: "";
+        position: absolute;
+          inset: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 10%, transparent 10.01%);
+              transform: translateY(2px);
+                opacity: 0;
+                  transition: transform 0.55s ease-out, opacity 0.55s ease-out;
+                  
+}
+.signin-btn:active::after {
+      transform: scale(0);
+        opacity: 0.6;
+          transition: 0s;
+}
+.submit-label:active {
+    transform: translateY(2px);
+}
+
+            img {
+                padding: 20px;
+            }
+            
+             .credits {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: linear-gradient(90deg, #fde047 0%, #fb923c 50%, #f43f5e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 10px rgba(251, 146, 60, 0.45));
+    position: absolute;
+    bottom:300;  
+    width:100vw;
+    text-align:center;
+            }
+            .material-symbols-outlined {
+                margin-top:10px;
+                padding:0px;
+                margin-right:0px;
+            }
+            .cf-turnstile {
+                
+                margin-bottom:50px;
+                border-radius:10px;
+            }
+            @media (max-width:768px) {
+                .credits {
+                    position:relative;
+                    bottom:-30px;
+                }
+                h1 {
+                    position:relative;
+                    top:0;
+                }
+                .parent-login {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-top:20px;
+                color:white;
+                }
+                .Login-main {
+                    margin-top:50px;
+                    width:auto;
+                    margin-left:5vw;
+                    
+                }
+                .input {
+                    width:75vw;
+                    height:4vh;
+                    margin-top:10px;
+                }
+                .toast {
+                    display:flex;
+                }
+                .material-symbols-outlined {
+                    padding-right:10px;
+                }
+                p {
+                    font-size:14px;
+                }
+            }
+        </style>
+        <div class="parent-login">
+        <h1>Making<mark> Education </mark> accessible for  everyone!</h1>
+        <div class="Login-main">
+           <span class="material-symbols-outlined">
+login
+</span>
+            <h2>Welcome Back!</h2>
+            <p>Please Sign in to continue</p>
+           
+           <div class="toast"><span class="material-symbols-outlined">
+person </span>
+<input type="text" required placeholder="Email or username" name="username" class="input"> </div>
+        <div class="toast"><span class="material-symbols-outlined">
+password </span>
+ <input type="password" required placeholder="Password?" name="password" class="input"> </div>
+            <div class="Remember-me-box">
+            <label><input type="checkbox" name="Remember-me">Remember Me! </label>
+            <a href="/ResetPassword" class="forgot-pwd"> Forgot Password?</a>
+
+          </div>
+         
+          <button type="submit" name="submit-btn" class="submit-label"> 
+             Sign Me In</button>
+         <div class="create-label-parent"> <a href="/SignUp" class="create-label"> Sign Me Up first!</a>
+           </div>
+             <div class="cf-turnstile" data-sitekey="0x4AAAAAAGhkDeJot9tH8pYd" data-theme="dark">
+        </div>
+       
+    </div>
+  <footer class="credits"> Created By Orko, fueled by KYGO and Marshmello!😎 </footer>
+    </body>
+</form>
+</html>
