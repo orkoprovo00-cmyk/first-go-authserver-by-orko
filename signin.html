@@ -4,11 +4,64 @@
               <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=login,person,password,remember_me" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=login,person,password,remember_me,dehaze,close" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"> <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
         </head>
         <form method="POST" action="/verify">
         <style>
+            @import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+              .home {
+          background-color:#FFA751;
+          border-radius:4px;
+          margin-bottom:4px;
+          }
+              a {
+                text-decoration:none;
+color:#FFE259;
+font-family:Lobster Two;
+padding:20px;
+}
+            .menubtn {
+        color:#B38738;
+        z-index:2000;
+        top:20px;
+        left:20px;
+        font-size:30px;
+        position:fixed;
+        }
+        .navbar::before {
+            height:100vh;
+            top:0;
+            right:0;
+            left:0;
+            bottom:0;
+            content:'';
+            position: absolute;
+            background-color:rgba(0,0,0,0.8);
+            filter:blur(10px);
+            z-index:-1;
+        }
+     .navbar {
+     display:flex;
+     position:relative;
+      height:100vh;
+      width:0vw;
+      top:0;
+      left:0;
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+      transition:width ease-in-out 0.3s;
+       z-index:1001;
+       line-height:1.5;
+       position:fixed;
+       justify-content:center;
+       align-items: center;
+    }
+    .navbar.open {
+        width:100vw;
+    }
+   
           body, input {
     font-family: 'Inter', sans-serif;
 }
@@ -66,7 +119,7 @@ background: linear-gradient(0deg, rgba(34, 193, 195, 0.5) 0%, rgba(253, 187, 45,
                 display: flex;
                 flex-direction: row;
                 align-items: center;
-                margin-top:40vh;
+                margin-top:45vh;
                 justify-content: space-between;
                 color:white;
             }
@@ -209,7 +262,7 @@ label {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                margin-top:20px;
+                margin-top:90px;
                 color:white;
                 }
                 .Login-main {
@@ -232,8 +285,16 @@ label {
                 p {
                     font-size:14px;
                 }
-            }
+                .remember-me-box {
+                    flex-wrap:wrap;
+                    flex-direction:row;
+                }
+                      }
         </style>
+         <span class="material-symbols-outlined menubtn">dehaze </span>
+  <div class="navbar"> 
+     <mark class="home"> <a href="/"class ="home"> Home </a> </mark>
+    <a href="/about" class="gallery"> About</a> </div>
         <div class="parent-login">
         <h1>Making<mark> Education </mark> accessible for  everyone!</h1>
         <div class="Login-main">
@@ -263,7 +324,26 @@ password </span>
         </div>
        
     </div>
-  <footer class="credits"> Created By Orko, fueled by KYGO and Marshmello!😎 </footer>
+  <foot-er class="credits"> Created By Orko, fueled by KYGO and Marshmello!😎 </footer>
     </body>
 </form>
+<script>
+      document.addEventListener("DOMContentLoaded", () => {
+  function ToggleMenu() {
+    const nav = document.querySelector('.navbar');
+    const icon = document.querySelector('.menubtn'); 
+    
+    icon.addEventListener("click", () => {
+      nav.classList.toggle("open"); 
+      
+      if (nav.classList.contains("open")) {
+        icon.textContent = "close";
+      } else {
+        icon.textContent = "dehaze";
+      }
+    });
+  }
+  ToggleMenu();
+});
+</script>
 </html>
