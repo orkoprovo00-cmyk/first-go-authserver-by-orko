@@ -5,7 +5,6 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"os"
 	"golang.org/x/crypto/bcrypt"
 	"html/template"
 	"log"
@@ -19,7 +18,7 @@ import (
 	"encoding/json"
 	"net/url"
 )
-var turnstileSecret = os.Getenv("TURNSTILE_SECRET")
+const turnstileSecret = "0x4AAAAAAGhkDWs2wmhfumXDNIl-BT37UKY"
 
 func verifyTurnstile(token string) bool {
 	if token == "" {
@@ -318,6 +317,9 @@ func cleanExpiredSessions() {
     resetMu.Unlock()
     }
 }
+func aboutDev(w http.ResponseWriter, r *http.Request) {
+    http.ServeFile(w,r,"about.html")
+}
 func main() {
 	initDB()
 	go cleanExpiredSessions()
@@ -325,10 +327,11 @@ func main() {
 	defer readDB.Close()
 	http.HandleFunc("/SignUp", SignUp)
 	http.HandleFunc("/result", result)
-	http.HandleFunc("/login", loginForm)
+	http.HandleFunc("/", loginForm)
 	http.HandleFunc("/verify", verifyHandler)
 	http.HandleFunc("/ResetPassword", ResetPassword)
 	http.HandleFunc("/ConfirmReset", ConfirmReset)
+	http.HandleFunc("/about",aboutDev)
 	fmt.Println("online")
 	http.ListenAndServe(":8080", nil)
 }
