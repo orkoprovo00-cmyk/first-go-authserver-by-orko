@@ -19,7 +19,7 @@ import (
 	"net/url"
 	"strings"
 )
-const turnstileSecret = "0x4AAAAAAGhkDWs2wmhfumXDNIl-BT37UKY"
+const turnstileSecret = "YOUR_TURNSTILE_KEY_HERE"
 
 func verifyTurnstile(token string) bool {
 	if token == "" {
