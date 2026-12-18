@@ -17,8 +17,9 @@ import (
 	"unicode/utf8"
 	"encoding/json"
 	"net/url"
+	"strings"
 )
-const turnstileSecret = "your_turnstile_key_will_go_here"
+const turnstileSecret = "0x4AAAAAAGhkDWs2wmhfumXDNIl-BT37UKY"
 
 func verifyTurnstile(token string) bool {
 	if token == "" {
@@ -123,11 +124,11 @@ if !verifyTurnstile(r.FormValue("cf-turnstile-response")) {
 		return
 		}
 	username := r.FormValue("username")
-	name := r.FormValue("name")
-	email := r.FormValue("email")
-	PhoneNumber := r.FormValue("mobile-number")
-	password := r.FormValue("password")
-	cfmpassword := r.FormValue("confirm-password")
+	name := strings.TrimSpace(r.FormValue("name"))
+	email := strings.TrimSpace(r.FormValue("email"))
+	PhoneNumber := strings.TrimSpace(r.FormValue("mobile-number"))
+	password := strings.TrimSpace(r.FormValue("password"))
+	cfmpassword := strings.TrimSpace(r.FormValue("confirm-password"))
 	nusername := utf8.RuneCountInString(username)
 	npassword := utf8.RuneCountInString(password)
 	nphonenumber := utf8.RuneCountInString(PhoneNumber)
@@ -328,7 +329,6 @@ func main() {
 	http.HandleFunc("/SignUp", SignUp)
 	http.HandleFunc("/result", result)
 	http.HandleFunc("/", loginForm)
-	http.HandleFunc("/login", loginForm)
 	http.HandleFunc("/verify", verifyHandler)
 	http.HandleFunc("/ResetPassword", ResetPassword)
 	http.HandleFunc("/ConfirmReset", ConfirmReset)
