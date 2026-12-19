@@ -19,7 +19,7 @@ import (
 	"net/url"
 	"strings"
 )
-const turnstileSecret = "YOUR_TURNSTILE_KEY_HERE"
+const turnstileSecret = "YOUR_TURNSTILE_KEY_GOES_HERE"
 
 func verifyTurnstile(token string) bool {
 	if token == "" {
@@ -63,7 +63,7 @@ func verifyHandler(w http.ResponseWriter, r *http.Request) {
 	var savedHash string
 	err := readDB.QueryRow("SELECT password_hash FROM users WHERE username = ?", name).Scan(&savedHash)
 	if err == sql.ErrNoRows {
-		http.Error(w, "User not found in database! consider signing up on localhost://8080/SignUp to continue", http.StatusUnauthorized)
+		http.Error(w, "User not found in database! consider signing up on /SignUp to continue", http.StatusUnauthorized)
 		return
 	} else if err != nil {
 		http.Error(w, "Database error", http.StatusInternalServerError)
@@ -174,6 +174,7 @@ type ResetSession struct {
 	OTP       string
 	ExpiresAt time.Time
 	Attempts  int
+	LastSentAt time.Time
 }
 
 var (
@@ -210,18 +211,28 @@ func ResetPassword(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-
+resetMu.Lock()
+if existing , exists :=resetSessions[phone]; exists {
+    if time.Since(existing.LastSentAt) < 60*time.Second {
+    resetMu.Unlock()
+        http.Error(w, "please wait 60 seconds before requesting another OTP",http.StatusTooManyRequests)
+    return
+    }
+}
+resetMu.Unlock()
 	otp, err := GenerateOtp()
 	if err != nil {
 		http.Error(w, "Error Generating Otp", http.StatusInternalServerError)
 		return
 	}
+	
 
 	resetMu.Lock()
 	resetSessions[phone] = ResetSession{
 		Username:  username,
 		OTP:       otp,
 		ExpiresAt: time.Now().Add(5 * time.Minute),
+		LastSentAt: time.Now(),
 	}
 	resetMu.Unlock()
 
@@ -305,7 +316,7 @@ func ConfirmReset(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintf(w, "Password updated for %s! Go to /login to sign in.", session.Username)
 }
 func cleanExpiredSessions() {
-    ticker :=time.NewTicker(1*time.Minute)
+    ticker :=time.NewTicker(5*time.Minute)
     defer ticker.Stop() 
     for now := range ticker.C {
         resetMu.Lock()
